@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zentovia — Unique Mugs, Gifts & Inspiring Ebooks for Book Lovers ☕📚</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf6ed;--cream-dk:#f8eedf;--cream-mid:#f2e4d0;
+  --espresso:#3d2010;--espresso-lt:#5a3018;--espresso-pale:rgba(61,32,16,0.08);
+  --amber:#c87820;--amber-lt:#dda040;--amber-pale:rgba(200,120,32,0.1);
+  --sage:#7a9478;--sage-lt:#94b090;--sage-pale:rgba(122,148,120,0.1);
+  --terra:#c4704a;--terra-lt:#d48868;--terra-pale:rgba(196,112,74,0.1);
+  --ochre:#c8a040;--parchment:#e8dcc8;
+  --white:#ffffff;--text:#2a1408;--mid:#7a5030;--light:#b89070;
+  --border:rgba(61,32,16,0.1);--border-md:rgba(61,32,16,0.17);
+  --shadow:0 8px 48px rgba(61,32,16,0.12);--shadow-sm:0 2px 20px rgba(61,32,16,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Karla',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* subtle paper texture */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.5;}
+
+/* ANNOUNCE */
+.announce{background:var(--espresso);padding:10px 20px;text-align:center;position:relative;z-index:10;}
+.announce-inner{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;}
+.ai-text{font-family:'Karla',sans-serif;font-size:12.5px;font-weight:600;
+  color:rgba(255,255,255,0.8);letter-spacing:0.5px;}
+.ai-text strong{color:var(--ochre);}
+.ai-sep{color:var(--parchment);opacity:0.4;font-size:10px;}
+.ai-link{color:var(--ochre);text-decoration:none;font-weight:700;font-size:12.5px;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(253,246,237,0.97);backdrop-filter:blur(14px);
+  border-bottom:2px solid var(--parchment);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:76px;box-shadow:0 2px 20px rgba(61,32,16,0.06);}
+.nav-logo{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-main{font-family:'Libre Baskerville',serif;font-size:24px;font-weight:700;
+  color:var(--espresso);letter-spacing:0.5px;}
+.nav-logo-sub{font-family:'Karla',sans-serif;font-size:9.5px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-top:3px;}
+.nav-links{display:flex;list-style:none;}
+.nav-links a{font-family:'Karla',sans-serif;font-size:13px;font-weight:600;
+  color:var(--mid);text-decoration:none;padding:0 14px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--espresso);}
+.nav-links .highlight{color:var(--amber);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-ebook-badge{background:var(--amber-pale);border:1.5px solid rgba(200,120,32,0.25);
+  border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--amber);
+  white-space:nowrap;}
+.nav-shop{background:var(--espresso);color:var(--cream);border:none;border-radius:8px;
+  padding:10px 22px;font-family:'Karla',sans-serif;font-size:13.5px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;}
+.nav-shop:hover{background:var(--espresso-lt);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--espresso);}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:90vh;display:grid;
+  grid-template-columns:1fr 1.1fr;align-items:center;}
+.hero-bg{position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cream-dk) 0%,var(--cream) 60%,#f9f0e2 100%);}
+/* open book SVG pattern */
+.hero-book-pattern{position:absolute;inset:0;pointer-events:none;opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 10 L40 70 M10 20 Q40 15 70 20 M10 60 Q40 55 70 60 M10 40 Q40 35 70 40' stroke='%233d2010' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
+  background-size:80px 80px;}
+.hero-left{position:relative;z-index:1;padding:88px 60px;}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.he-line{width:28px;height:2px;background:var(--amber);border-radius:1px;}
+.he-text{font-family:'Karla',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--amber);}
+.hero-h1{font-family:'Libre Baskerville',serif;
+  font-size:clamp(38px,4.5vw,66px);font-weight:700;line-height:1.15;
+  color:var(--espresso);margin-bottom:14px;letter-spacing:-0.3px;}
+.hero-h1 em{font-style:italic;color:var(--terra);}
+.hero-h1 .block{display:block;}
+.hero-sub{font-family:'Karla',sans-serif;font-size:16px;font-weight:400;line-height:1.85;
+  color:var(--mid);max-width:440px;margin-bottom:32px;}
+/* category pills */
+.hero-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.hero-cat{background:var(--cream-mid);border:1.5px solid var(--border-md);border-radius:20px;
+  padding:7px 16px;font-size:12.5px;font-weight:600;color:var(--espresso);
+  cursor:pointer;transition:all 0.2s;}
+.hero-cat:hover{background:var(--espresso);color:var(--cream);border-color:var(--espresso);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.btn-espresso{background:var(--espresso);color:var(--cream);border:none;border-radius:8px;
+  padding:14px 30px;font-family:'Karla',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:8px;}
+.btn-espresso:hover{background:var(--espresso-lt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(61,32,16,0.2);}
+.btn-amber{background:var(--amber);color:var(--white);border:none;border-radius:8px;
+  padding:14px 28px;font-family:'Karla',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.25s;}
+.btn-amber:hover{background:var(--amber-lt);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--espresso);border:1.5px solid var(--border-md);
+  border-radius:8px;padding:12px 24px;font-family:'Karla',sans-serif;font-size:14px;
+  font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--espresso);background:var(--espresso-pale);}
+.hero-trust{display:flex;gap:20px;flex-wrap:wrap;}
+.ht{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mid);}
+
+/* HERO RIGHT — mug showcase */
+.hero-right{position:relative;z-index:1;padding:60px 60px 60px 20px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center;}
+.hero-mug{border-radius:16px;overflow:hidden;position:relative;
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:all 0.4s;}
+.hero-mug:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.hero-mug img{width:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.93) saturate(1.05);}
+.hero-mug:hover img{transform:scale(1.05);filter:brightness(1) saturate(1.1);}
+.hero-mug.tall{grid-row:span 2;}
+.hero-mug.tall img{aspect-ratio:2/3;}
+.hero-mug:not(.tall) img{aspect-ratio:1/1;}
+.hm-label{position:absolute;bottom:0;left:0;right:0;padding:12px 14px;
+  background:linear-gradient(to top,rgba(61,32,16,0.85),transparent);
+  font-family:'Libre Baskerville',serif;font-size:12px;font-style:italic;color:rgba(255,255,255,0.9);}
+.hm-price{font-style:normal;font-family:'Karla',sans-serif;font-size:11px;
+  font-weight:700;color:var(--ochre);display:block;margin-top:2px;}
+
+/* MARQUEE */
+.marquee{background:var(--espresso);padding:13px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:1;}
+.marquee-track{display:inline-flex;animation:mar 26s linear infinite;}
+.mi{display:inline-flex;align-items:center;gap:14px;padding:0 22px;
+  font-family:'Libre Baskerville',serif;font-size:12px;font-style:italic;
+  color:rgba(232,220,200,0.55);letter-spacing:0.5px;}
+.ms{color:var(--amber);font-style:normal;font-size:10px;}
+@keyframes mar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* TRUST BAR */
+.trust-bar{background:var(--cream-mid);border-bottom:1px solid var(--border);padding:0 60px;position:relative;z-index:1;}
+.trust-inner{display:grid;grid-template-columns:repeat(4,1fr);}
+.ti{padding:20px 16px;display:flex;align-items:center;gap:12px;border-right:1px solid var(--border);}
+.ti:last-child{border-right:none;}
+.ti-icon{font-size:22px;flex-shrink:0;}
+.ti-title{font-family:'Karla',sans-serif;font-size:13px;font-weight:700;color:var(--espresso);margin-bottom:2px;}
+.ti-desc{font-size:11px;color:var(--light);}
+
+/* COLLECTIONS */
+.collections{padding:80px 60px;background:var(--cream);position:relative;z-index:1;}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;}
+.sec-eyebrow{font-family:'Karla',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--amber);margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;}
+.sec-eyebrow::after{content:'';flex:0 0 22px;height:1.5px;background:var(--amber);}
+.sec-title{font-family:'Libre Baskerville',serif;font-size:clamp(26px,3.2vw,42px);
+  font-weight:700;color:var(--espresso);letter-spacing:-0.2px;}
+.sec-title em{font-style:italic;color:var(--terra);}
+.sec-link{font-family:'Karla',sans-serif;font-size:13px;font-weight:700;color:var(--amber);
+  text-decoration:none;display:flex;align-items:center;gap:6px;transition:gap 0.2s;
+  padding-bottom:4px;white-space:nowrap;}
+.sec-link:hover{gap:11px;}
+.colls-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.coll-card{border-radius:16px;overflow:hidden;cursor:pointer;
+  background:var(--cream-dk);border:1.5px solid var(--border);transition:all 0.3s;}
+.coll-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--amber);}
+.coll-img{aspect-ratio:3/4;overflow:hidden;}
+.coll-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.88) saturate(0.9);transition:all 0.5s;}
+.coll-card:hover .coll-img img{transform:scale(1.06);filter:brightness(1) saturate(1.05);}
+.coll-body{padding:16px 18px 20px;}
+.coll-icon{font-size:20px;margin-bottom:8px;display:block;}
+.coll-name{font-family:'Libre Baskerville',serif;font-size:16px;font-weight:700;
+  color:var(--espresso);margin-bottom:4px;}
+.coll-desc{font-size:12px;color:var(--light);font-style:italic;}
+.coll-arr{color:var(--amber);font-size:16px;float:right;margin-top:-18px;transition:transform 0.2s;}
+.coll-card:hover .coll-arr{transform:translateX(4px);}
+/* accent strips */
+.cc-amber .coll-body{border-top:3px solid var(--amber);}
+.cc-terra .coll-body{border-top:3px solid var(--terra);}
+.cc-sage .coll-body{border-top:3px solid var(--sage);}
+.cc-espresso .coll-body{border-top:3px solid var(--espresso);}
+
+/* PRODUCTS GRID */
+.products{padding:80px 60px;background:var(--cream-dk);position:relative;z-index:1;}
+.prods-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;}
+.prod-card{background:var(--white);border-radius:14px;overflow:hidden;cursor:pointer;
+  border:1.5px solid var(--border);transition:all 0.3s;position:relative;}
+.prod-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--amber);}
+.pc-img{aspect-ratio:1/1;overflow:hidden;background:var(--cream-mid);position:relative;}
+.pc-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.93) saturate(0.95);transition:all 0.5s;}
+.prod-card:hover .pc-img img{transform:scale(1.06);filter:brightness(1) saturate(1);}
+.pc-badge{position:absolute;top:10px;left:10px;border-radius:6px;padding:3px 10px;
+  font-size:9.5px;font-weight:700;z-index:2;}
+.pc-badge.book{background:var(--amber);color:white;}
+.pc-badge.funny{background:var(--terra);color:white;}
+.pc-badge.inspo{background:var(--sage);color:white;}
+.pc-badge.tote{background:var(--espresso);color:var(--cream);}
+.pc-badge.ebook{background:var(--ochre);color:var(--espresso);}
+.pc-wish{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;
+  background:rgba(253,246,237,0.9);border:none;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform 0.2s;
+  opacity:0;z-index:2;box-shadow:var(--shadow-sm);}
+.prod-card:hover .pc-wish{opacity:1;}
+.pc-wish:hover{transform:scale(1.15);}
+.pc-body{padding:14px 16px 18px;}
+.pc-cat{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--light);margin-bottom:6px;}
+.pc-name{font-family:'Libre Baskerville',serif;font-size:14px;font-weight:400;
+  color:var(--espresso);line-height:1.45;margin-bottom:10px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pc-price{font-family:'Karla',sans-serif;font-size:16px;font-weight:700;color:var(--amber);}
+.pc-price .from{font-size:10px;font-weight:600;color:var(--light);text-transform:uppercase;margin-right:3px;}
+.pc-atc{width:100%;margin-top:10px;background:var(--espresso-pale);color:var(--espresso);
+  border:1px solid rgba(61,32,16,0.15);border-radius:7px;padding:9px;
+  font-family:'Karla',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.pc-atc:hover{background:var(--espresso);color:var(--cream);}
+
+/* EBOOK FEATURE */
+.ebook-feature{background:var(--espresso);padding:80px 60px;display:grid;
+  grid-template-columns:1fr 1.2fr;gap:80px;align-items:center;
+  position:relative;overflow:hidden;z-index:1;}
+.ebook-feature::before{content:'';position:absolute;right:-60px;bottom:-60px;
+  width:360px;height:360px;border-radius:50%;
+  background:rgba(200,120,32,0.1);pointer-events:none;}
+.ef-left{}
+.ef-eyebrow{font-family:'Karla',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--ochre);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;}
+.ef-eyebrow::after{content:'';flex:0 0 20px;height:1px;background:var(--ochre);}
+.ef-title{font-family:'Libre Baskerville',serif;font-size:clamp(28px,3.5vw,48px);
+  font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:14px;}
+.ef-title em{font-style:italic;color:var(--ochre);}
+.ef-desc{font-size:15px;font-weight:300;line-height:1.85;color:rgba(253,246,237,0.65);
+  margin-bottom:28px;max-width:400px;}
+.ef-features{display:flex;flex-direction:column;gap:11px;margin-bottom:32px;}
+.ef-feat{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;
+  color:rgba(253,246,237,0.8);}
+.ef-icon{font-size:18px;flex-shrink:0;}
+.ef-price{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.ef-price-val{font-family:'Libre Baskerville',serif;font-size:42px;font-weight:700;color:var(--cream);}
+.ef-price-note{font-size:13px;color:rgba(253,246,237,0.5);}
+.btn-cream{background:var(--cream);color:var(--espresso);border:none;border-radius:8px;
+  padding:14px 30px;font-family:'Karla',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;}
+.btn-cream:hover{background:var(--cream-dk);transform:translateY(-2px);}
+.ef-right{display:flex;align-items:center;justify-content:center;}
+.ef-book-img{position:relative;max-width:400px;width:100%;}
+.ef-book-img img{width:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+
+/* TOTE FEATURE */
+.tote-feature{padding:80px 60px;background:var(--sage-pale);border-top:1px solid var(--border);position:relative;z-index:1;}
+.tote-inner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:44px;}
+.tote-card{border-radius:14px;overflow:hidden;background:white;border:1.5px solid var(--border);
+  cursor:pointer;transition:all 0.3s;position:relative;}
+.tote-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--sage);}
+.tote-img{aspect-ratio:1/1;overflow:hidden;background:var(--cream-mid);}
+.tote-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.92);transition:all 0.5s;}
+.tote-card:hover .tote-img img{transform:scale(1.05);filter:brightness(1);}
+.tote-body{padding:16px 18px 20px;border-top:3px solid var(--sage);}
+.tote-name{font-family:'Libre Baskerville',serif;font-size:15px;font-weight:400;
+  color:var(--espresso);line-height:1.4;margin-bottom:8px;font-style:italic;}
+.tote-price{font-size:15px;font-weight:700;color:var(--amber);}
+
+/* FAQ */
+.faq-section{padding:80px 60px;background:var(--cream);position:relative;z-index:1;}
+.faq-list{max-width:720px;margin:44px auto 0;display:flex;flex-direction:column;gap:0;}
+.faq-item{border-bottom:1.5px solid var(--border);}
+.faq-q{padding:20px 0;font-family:'Libre Baskerville',serif;font-size:16px;font-weight:400;
+  color:var(--espresso);cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;transition:color 0.2s;}
+.faq-q:hover{color:var(--amber);}
+.faq-icon{font-size:20px;color:var(--amber);flex-shrink:0;transition:transform 0.3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{font-size:14.5px;font-weight:400;line-height:1.85;color:var(--mid);
+  max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:20px;}
+
+/* NEWSLETTER */
+.newsletter{padding:80px 60px;background:var(--cream-dk);position:relative;z-index:1;overflow:hidden;}
+.newsletter::before{content:'"';position:absolute;right:60px;top:-20px;
+  font-family:'Libre Baskerville',serif;font-size:300px;font-style:italic;
+  color:rgba(61,32,16,0.04);line-height:1;pointer-events:none;}
+.nl-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.nl-left{}
+.nl-eyebrow{font-family:'Karla',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--amber);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;}
+.nl-eyebrow::after{content:'';flex:0 0 20px;height:1.5px;background:var(--amber);}
+.nl-title{font-family:'Libre Baskerville',serif;font-size:clamp(28px,3.5vw,46px);
+  font-weight:700;color:var(--espresso);line-height:1.15;letter-spacing:-0.2px;}
+.nl-title em{font-style:italic;color:var(--terra);}
+.nl-right{}
+.nl-desc{font-size:15px;font-weight:400;color:var(--mid);line-height:1.85;margin-bottom:28px;max-width:440px;}
+.nl-form{display:flex;gap:0;margin-bottom:12px;}
+.nl-input{flex:1;background:var(--white);border:1.5px solid var(--border-md);border-right:none;
+  border-radius:8px 0 0 8px;padding:14px 18px;font-family:'Karla',sans-serif;font-size:14px;
+  color:var(--text);outline:none;transition:border-color 0.2s;}
+.nl-input:focus{border-color:var(--amber);}
+.nl-input::placeholder{color:var(--light);}
+.nl-btn{background:var(--espresso);color:var(--cream);border:none;border-radius:0 8px 8px 0;
+  padding:14px 22px;font-family:'Karla',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:background 0.2s;}
+.nl-btn:hover{background:var(--espresso-lt);}
+.nl-note{font-size:11.5px;color:var(--light);}
+
+/* FOOTER */
+footer{background:var(--espresso);padding:64px 60px 28px;position:relative;z-index:1;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.ft-logo{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;
+  color:var(--cream);margin-bottom:6px;}
+.ft-tagline{font-family:'Karla',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--ochre);
+  margin-bottom:14px;display:block;font-style:italic;}
+.ft-desc{font-size:12.5px;font-weight:300;color:rgba(253,246,237,0.45);
+  line-height:1.8;max-width:250px;margin-bottom:18px;}
+.ft-shipping{display:flex;align-items:center;gap:8px;
+  background:rgba(200,120,32,0.15);border:1px solid rgba(200,120,32,0.25);
+  border-radius:6px;padding:8px 12px;font-size:12px;font-weight:600;
+  color:var(--ochre);width:fit-content;}
+.ft-hd{font-family:'Karla',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(253,246,237,0.3);margin-bottom:18px;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.ft-links a{font-size:13px;color:rgba(253,246,237,0.55);text-decoration:none;
+  font-weight:400;transition:color 0.2s;}
+.ft-links a:hover{color:var(--ochre);}
+.ft-bot{border-top:1px solid rgba(253,246,237,0.08);padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.ft-copy{font-size:11px;color:rgba(253,246,237,0.3);}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:200;
+  flex-direction:column;padding:28px;overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px;}
+.mm-logo{font-family:'Libre Baskerville',serif;font-size:22px;font-weight:700;color:var(--espresso);}
+.mm-close{width:36px;height:36px;border-radius:8px;background:var(--espresso-pale);
+  border:1.5px solid var(--border-md);color:var(--espresso);font-size:15px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.mm-links{display:flex;flex-direction:column;flex:1;}
+.mm-links a{font-family:'Libre Baskerville',serif;font-size:28px;font-weight:400;
+  font-style:italic;color:var(--espresso);text-decoration:none;
+  padding:12px 0;border-bottom:1px solid var(--border);transition:color 0.15s;}
+.mm-links a:hover{color:var(--amber);}
+.mm-links a:last-child{border-bottom:none;}
+.mm-btns{margin-top:28px;display:flex;flex-direction:column;gap:10px;}
+.mm-shop{background:var(--espresso);color:var(--cream);border:none;border-radius:8px;padding:15px;
+  font-family:'Karla',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.mm-ebook{background:var(--amber-pale);color:var(--amber);border:1.5px solid rgba(200,120,32,0.25);
+  border-radius:8px;padding:13px;font-family:'Karla',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal.d5{transition-delay:.5s}.reveal.d6{transition-delay:.6s}
+.reveal.d7{transition-delay:.7s}.reveal.d8{transition-delay:.8s}
+
+/* TABLET */
+@media(max-width:1024px){
+  nav{padding:0 24px;}.nav-links{display:none;}.hamburger{display:flex;}.nav-ebook-badge{display:none;}
+  .hero{grid-template-columns:1fr;}.hero-left{padding:60px 28px;min-height:auto;}
+  .hero-right{padding:20px 28px 48px;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:auto;}
+  .hero-mug.tall{grid-row:span 1;}.hero-mug.tall img{aspect-ratio:1/1;}
+  .trust-bar{padding:0 28px;}.trust-inner{grid-template-columns:1fr 1fr;}
+  .ti:nth-child(2){border-right:none;}.ti:nth-child(3){border-right:1px solid var(--border);}
+  .collections{padding:64px 28px;}.sec-hd{flex-direction:column;align-items:flex-start;gap:14px;}
+  .colls-grid{grid-template-columns:1fr 1fr;}
+  .products{padding:64px 28px;}.prods-grid{grid-template-columns:1fr 1fr;}
+  .ebook-feature{grid-template-columns:1fr;gap:40px;padding:64px 28px;}
+  .tote-feature{padding:64px 28px;}.tote-inner{grid-template-columns:1fr 1fr;}
+  .faq-section{padding:64px 28px;}
+  .newsletter{padding:64px 28px;}.nl-inner{grid-template-columns:1fr;gap:36px;}
+  footer{padding:56px 28px 24px;}.ft-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;height:62px;}.nav-logo-main{font-size:19px;}
+  .hero-left{padding:44px 20px;}.hero-h1{font-size:clamp(34px,9vw,52px);}
+  .hero-sub{font-size:14.5px;margin-bottom:16px;}
+  .hero-btns{flex-direction:column;}.btn-espresso,.btn-amber,.btn-outline{width:100%;justify-content:center;}
+  .hero-right{padding:0 20px 44px;grid-template-columns:1fr 1fr;gap:8px;}
+  .hero-mug.tall{grid-row:span 1;grid-column:span 2;}
+  .trust-bar{padding:0 20px;}.trust-inner{grid-template-columns:1fr;}
+  .ti{border-right:none;border-bottom:1px solid var(--border);}.ti:last-child{border-bottom:none;}
+  .collections{padding:52px 20px;}.colls-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .products{padding:52px 20px;}.prods-grid{grid-template-columns:1fr 1fr;gap:10px;}
+  .ebook-feature{padding:52px 20px;}.ef-title{font-size:28px;}
+  .tote-feature{padding:52px 20px;}.tote-inner{grid-template-columns:1fr;}
+  .faq-section{padding:52px 20px;}
+  .newsletter{padding:56px 20px;}.nl-title{font-size:clamp(26px,7vw,40px);}
+  .nl-form{flex-direction:column;}.nl-input{border-right:1.5px solid var(--border-md);border-bottom:none;border-radius:8px 8px 0 0;}.nl-btn{border-radius:0 0 8px 8px;width:100%;}
+  footer{padding:48px 20px 22px;}.ft-top{grid-template-columns:1fr 1fr;gap:24px;}
+  .ft-bot{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:32px;}.colls-grid{grid-template-columns:1fr 1fr;}
+  .prods-grid{grid-template-columns:1fr 1fr;}.ft-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Announce -->
+<div class="announce">
+  <div class="announce-inner">
+    <span class="ai-text">☕ <strong>Free Shipping</strong> on orders over $50</span>
+    <span class="ai-sep">•</span>
+    <span class="ai-text">📚 Ebooks from <strong>$4.99</strong></span>
+    <span class="ai-sep">•</span>
+    <a href="#" class="ai-link">Shop Now →</a>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-main">Zentovia</div>
+    <div class="nav-logo-sub">Mugs · Gifts · Ebooks</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Book Lover Mugs</a></li>
+    <li><a href="#">Funny Mugs</a></li>
+    <li><a href="#">Tote Bags</a></li>
+    <li><a href="#" class="highlight">📖 Ebooks</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-ebook-badge">📖 Ebooks from $4.99</div>
+    <button class="nav-shop">Shop Mugs ☕</button>
+    <button class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mm">
+  <div class="mm-top">
+    <div class="mm-logo">Zentovia</div>
+    <button class="mm-close" onclick="closeMenu()">✕</button>
+  </div>
+  <nav class="mm-links">
+    <a href="#" onclick="closeMenu()">Book Lover Mugs</a>
+    <a href="#" onclick="closeMenu()">Inspirational Mugs</a>
+    <a href="#" onclick="closeMenu()">Funny Mugs</a>
+    <a href="#" onclick="closeMenu()">Tote Bags</a>
+    <a href="#" onclick="closeMenu()">Ebooks</a>
+    <a href="#" onclick="closeMenu()">Contact</a>
+  </nav>
+  <div class="mm-btns">
+    <button class="mm-shop" onclick="closeMenu()">Shop All Mugs ☕</button>
+    <button class="mm-ebook" onclick="closeMenu()">📖 Browse Ebooks from $4.99</button>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-book-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="he-line"></span><span class="he-text">New Arrivals</span></div>
+    <h1 class="hero-h1">
+      <span class="block">Mugs for</span>
+      <span class="block">Book Lovers,</span>
+      <span class="block"><em>Dreamers</em> &</span>
+      <span class="block">Coffee Souls.</span>
+    </h1>
+    <p class="hero-sub">Unique mugs, tote bags & inspiring ebooks — for the readers, overthinkers, and coffee enthusiasts who find joy in the little things.</p>
+    <div class="hero-cats">
+      <div class="hero-cat">📚 Book Lover Mugs</div>
+      <div class="hero-cat">😄 Funny Mugs</div>
+      <div class="hero-cat">✨ Inspirational</div>
+      <div class="hero-cat">👜 Tote Bags</div>
+      <div class="hero-cat">📖 Ebooks</div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-espresso">☕ Shop All Mugs →</button>
+      <button class="btn-amber">📖 Browse Ebooks</button>
+    </div>
+    <div class="hero-trust">
+      <div class="ht">🚚 Free Shipping $50+</div>
+      <div class="ht">🏆 Top-Rated Designs</div>
+      <div class="ht">⚡ Instant Ebook Download</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-mug tall reveal d1">
+      <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/16487121338538514704_2048.jpg&w=600&output=jpg" alt="Just One More Chapter Mug">
+      <div class="hm-label">
+        Just One More Chapter
+        <span class="hm-price">from $17.99</span>
+      </div>
+    </div>
+    <div class="hero-mug reveal d2">
+      <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/13851061305225103079_2048.jpg&w=400&output=jpg" alt="Delulu Mug">
+      <div class="hm-label">
+        Delulu But Productive
+        <span class="hm-price">$21.60</span>
+      </div>
+    </div>
+    <div class="hero-mug reveal d3">
+      <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/9798939822155618443_2048.jpg&w=400&output=jpg" alt="Balcony Bounty Mug">
+      <div class="hm-label">
+        Balcony Bounty Power!
+        <span class="hm-price">from $15.99</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-track" id="mq">
+    <span class="mi"><span class="ms">☕</span>Book Lover Mugs</span>
+    <span class="mi"><span class="ms">☕</span>Funny Mugs</span>
+    <span class="mi"><span class="ms">☕</span>Inspirational Quotes</span>
+    <span class="mi"><span class="ms">📚</span>Just One More Chapter</span>
+    <span class="mi"><span class="ms">☕</span>Coffee First, Adulting Later</span>
+    <span class="mi"><span class="ms">📖</span>Digital Ebooks</span>
+    <span class="mi"><span class="ms">👜</span>Tote Bags</span>
+    <span class="mi"><span class="ms">☕</span>Free Shipping $50+</span>
+    <span class="mi"><span class="ms">☕</span>Book Lover Mugs</span>
+    <span class="mi"><span class="ms">☕</span>Funny Mugs</span>
+    <span class="mi"><span class="ms">☕</span>Inspirational Quotes</span>
+    <span class="mi"><span class="ms">📚</span>Just One More Chapter</span>
+    <span class="mi"><span class="ms">☕</span>Coffee First, Adulting Later</span>
+    <span class="mi"><span class="ms">📖</span>Digital Ebooks</span>
+    <span class="mi"><span class="ms">👜</span>Tote Bags</span>
+    <span class="mi"><span class="ms">☕</span>Free Shipping $50+</span>
+  </div>
+</div>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="ti"><span class="ti-icon">🚚</span><div><div class="ti-title">Free Shipping $50+</div><div class="ti-desc">On all qualifying orders</div></div></div>
+    <div class="ti"><span class="ti-icon">⚡</span><div><div class="ti-title">Instant Ebook Download</div><div class="ti-desc">Access your guide immediately</div></div></div>
+    <div class="ti"><span class="ti-icon">🏆</span><div><div class="ti-title">Top-Rated Designs</div><div class="ti-desc">Loved by readers & coffee lovers</div></div></div>
+    <div class="ti"><span class="ti-icon">🍽️</span><div><div class="ti-title">Dishwasher Safe</div><div class="ti-desc">Durable ceramic everyday mugs</div></div></div>
+  </div>
+</div>
+
+<!-- Collections -->
+<section class="collections">
+  <div class="sec-hd reveal">
+    <div>
+      <div class="sec-eyebrow">Browse</div>
+      <h2 class="sec-title">Shop by <em>Category</em></h2>
+    </div>
+    <a href="#" class="sec-link">View all →</a>
+  </div>
+  <div class="colls-grid">
+    <div class="coll-card cc-amber reveal d1">
+      <div class="coll-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/16487121338538514704_2048.jpg&w=500&output=jpg" alt="Book Lover Mugs"></div>
+      <div class="coll-body">
+        <span class="coll-icon">📚</span>
+        <div class="coll-name">Book Lover Mugs</div>
+        <div class="coll-desc">For readers, bookworms & literature lovers</div>
+        <span class="coll-arr">→</span>
+      </div>
+    </div>
+    <div class="coll-card cc-terra reveal d2">
+      <div class="coll-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/15466780292337706748_2048.jpg&w=500&output=jpg" alt="Funny Mugs"></div>
+      <div class="coll-body">
+        <span class="coll-icon">😄</span>
+        <div class="coll-name">Funny Mugs</div>
+        <div class="coll-desc">Laughter with every coffee break</div>
+        <span class="coll-arr">→</span>
+      </div>
+    </div>
+    <div class="coll-card cc-sage reveal d3">
+      <div class="coll-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/13851061305225103079_2048.jpg&w=500&output=jpg" alt="Inspirational Mugs"></div>
+      <div class="coll-body">
+        <span class="coll-icon">✨</span>
+        <div class="coll-name">Inspirational Mugs</div>
+        <div class="coll-desc">Start your day with motivation</div>
+        <span class="coll-arr">→</span>
+      </div>
+    </div>
+    <div class="coll-card cc-espresso reveal d4">
+      <div class="coll-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/1755983338153351512_2048.jpg&w=500&output=jpg" alt="Tote Bags"></div>
+      <div class="coll-body">
+        <span class="coll-icon">👜</span>
+        <div class="coll-name">Tote Bags</div>
+        <div class="coll-desc">For books, coffee & essentials</div>
+        <span class="coll-arr">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers Grid -->
+<section class="products">
+  <div class="sec-hd reveal">
+    <div>
+      <div class="sec-eyebrow">Most Loved</div>
+      <h2 class="sec-title">Best <em>Sellers</em></h2>
+    </div>
+    <a href="#" class="sec-link">Shop all →</a>
+  </div>
+  <div class="prods-grid">
+
+    <div class="prod-card reveal d1">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/16487121338538514704_2048.jpg&w=600&output=jpg" alt="Just One More Chapter">
+        <div class="pc-badge book">Book Lover</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Book Lover Mugs</div>
+        <div class="pc-name">JUST ONE MORE CHAPTER Mug – Book Lover Ceramic Coffee Mug</div>
+        <div class="pc-price"><span class="from">From</span>$17.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d2">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/13851061305225103079_2048.jpg&w=600&output=jpg" alt="Delulu Mug">
+        <div class="pc-badge inspo">Inspo</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Inspirational Mugs</div>
+        <div class="pc-name">Delulu But Make It Productive Mug – Main Character Energy</div>
+        <div class="pc-price">$21.60</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d3">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/15466780292337706748_2048.jpg&w=600&output=jpg" alt="Coffee First Adulting Later">
+        <div class="pc-badge funny">Funny</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Funny Mugs</div>
+        <div class="pc-name">Funny Coffee Mug "Coffee First, Adulting Later" Accent Ceramic</div>
+        <div class="pc-price"><span class="from">From</span>$12.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d4">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/17132290484220254389_2048.jpg&w=600&output=jpg" alt="Astronomy Blueprint Mug">
+        <div class="pc-badge book">Book Lover</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Book Lover Mugs</div>
+        <div class="pc-name">Astronomy Blueprint Coffee Mug Hubble Telescope Diagram</div>
+        <div class="pc-price">$15.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d5">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/984890420368249865_2048.jpg&w=600&output=jpg" alt="Paradise Awaits Mug">
+        <div class="pc-badge inspo">Inspo</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Inspirational Mugs</div>
+        <div class="pc-name">Tropical Palm Coffee Mug 'Paradise Awaits' Accent</div>
+        <div class="pc-price"><span class="from">From</span>$13.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d6">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/9798939822155618443_2048.jpg&w=600&output=jpg" alt="Balcony Bounty Mug">
+        <div class="pc-badge funny">Garden</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Funny Mugs</div>
+        <div class="pc-name">"Balcony Bounty Power!" Coffee Mug – Tomato Plant Garden</div>
+        <div class="pc-price"><span class="from">From</span>$15.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d7">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/16396797975991848292_2048.jpg&w=600&output=jpg" alt="Good Vibes Sloth Mug">
+        <div class="pc-badge funny">Funny</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Funny Mugs</div>
+        <div class="pc-name">Good Vibes & Coffee Tides – Beachy Brews Sloth Coffee Cup</div>
+        <div class="pc-price">$15.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d8">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/6822677198431448175_2048.jpg&w=600&output=jpg" alt="Be Beautiful Mug">
+        <div class="pc-badge inspo">Inspo</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Inspirational Mugs</div>
+        <div class="pc-name">"Be Beautiful" Coffee Mug Black-Trim Ceramic Accent Mug</div>
+        <div class="pc-price"><span class="from">From</span>$15.99</div>
+        <button class="pc-atc">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Ebook Feature -->
+<section class="ebook-feature">
+  <div class="ef-left reveal">
+    <div class="ef-eyebrow">Digital Downloads</div>
+    <h2 class="ef-title">Transform Your<br><em>Mornings.</em> Build Lasting Habits.</h2>
+    <p class="ef-desc">Quick, actionable guides to help you stay focused, confident, and calm. Small steps. Big changes. Your personal growth starts here.</p>
+    <div class="ef-features">
+      <div class="ef-feat"><span class="ef-icon">📖</span>21-Day Morning Routine for Discipline & Calm</div>
+      <div class="ef-feat"><span class="ef-icon">⚡</span>Instant download after purchase</div>
+      <div class="ef-feat"><span class="ef-icon">📱</span>Read on any device, anywhere</div>
+      <div class="ef-feat"><span class="ef-icon">✅</span>Step-by-step exercises & mindset techniques</div>
+    </div>
+    <div class="ef-price">
+      <span class="ef-price-val">$4.99</span>
+      <span class="ef-price-note">Instant digital download</span>
+    </div>
+    <button class="btn-cream">📖 Get the Ebook →</button>
+  </div>
+  <div class="ef-right reveal d2">
+    <div class="ef-book-img">
+      <img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/AMAZONEBOOK.png&w=700&output=png" alt="21-Day Morning Routine Ebook">
+    </div>
+  </div>
+</section>
+
+<!-- Tote Bags -->
+<section class="tote-feature">
+  <div class="sec-hd reveal">
+    <div>
+      <div class="sec-eyebrow">Carry in Style</div>
+      <h2 class="sec-title">Tote <em>Bags</em></h2>
+    </div>
+    <a href="#" class="sec-link">View all →</a>
+  </div>
+  <div class="tote-inner">
+    <div class="tote-card reveal d1">
+      <div class="tote-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/1755983338153351512_2048.jpg&w=600&output=jpg" alt="Caffeinated Tote"></div>
+      <div class="tote-body">
+        <div class="tote-name">"Caffeinated & Ready to Overthink" Tote Bag</div>
+        <div class="tote-price"><span style="font-size:10px;font-weight:600;color:var(--light);text-transform:uppercase;letter-spacing:1px;margin-right:3px;">From</span>$21.99</div>
+      </div>
+    </div>
+    <div class="tote-card reveal d2">
+      <div class="tote-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/15582586794328311315_2048.jpg&w=600&output=jpg" alt="Booklover Tote"></div>
+      <div class="tote-body">
+        <div class="tote-name">"Read Books, Buy More Books, Have Shelf Space" Tote</div>
+        <div class="tote-price"><span style="font-size:10px;font-weight:600;color:var(--light);text-transform:uppercase;letter-spacing:1px;margin-right:3px;">From</span>$21.99</div>
+      </div>
+    </div>
+    <div class="tote-card reveal d3">
+      <div class="tote-img"><img src="https://wsrv.nl/?url=zentovia.myshopify.com/cdn/shop/files/11043025318036377655_2048.jpg&w=600&output=jpg" alt="Plant Tote"></div>
+      <div class="tote-body">
+        <div class="tote-name">"I Was Normal 3 Plants Ago" Minimalist Plant Parent Tote</div>
+        <div class="tote-price"><span style="font-size:10px;font-weight:600;color:var(--light);text-transform:uppercase;letter-spacing:1px;margin-right:3px;">From</span>$21.99</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div style="text-align:center;" class="reveal">
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:10px;">Got Questions <span style="display:inline-block;width:18px;height:1.5px;background:var(--amber);vertical-align:middle;"></span></div>
+    <h2 style="font-family:'Libre Baskerville',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;color:var(--espresso);">Frequently Asked <em style="font-style:italic;">Questions</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggleFaq(this)">What is included in the 21-Day Morning Routine Ebook? <span class="faq-icon">+</span></div>
+      <div class="faq-a">This digital guide includes step-by-step routines, practical exercises, and mindset techniques to help build discipline, confidence, and calm in 21 days. You receive instant access and can download immediately after purchase.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is the ebook a physical book? <span class="faq-icon">+</span></div>
+      <div class="faq-a">No, this is a digital download. You will receive instant access after purchase and can read it on any device — phone, tablet, or computer.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does shipping take for mugs? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Shipping times vary by location. You will receive tracking information once your order ships. We offer free shipping on all orders over $50.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are the mugs dishwasher safe? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes! Our ceramic mugs are durable and dishwasher safe for everyday use. They're designed for real life — your morning coffee ritual included.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <div class="nl-left reveal">
+      <div class="nl-eyebrow">Stay Inspired</div>
+      <h2 class="nl-title">Cozy reads.<br><em>Great deals.</em></h2>
+    </div>
+    <div class="nl-right reveal d2">
+      <p class="nl-desc">New mug designs, tote drops, exclusive discounts and ebook launches — delivered to your inbox. For the readers, the coffee lovers, and the overthinkers.</p>
+      <div class="nl-form">
+        <input type="email" class="nl-input" placeholder="your@email.com">
+        <button class="nl-btn">Subscribe ☕</button>
+      </div>
+      <div class="nl-note">No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">Zentovia</div>
+      <span class="ft-tagline">Mugs, Gifts & Inspiring Ebooks</span>
+      <p class="ft-desc">Unique mugs and gifts for book lovers, coffee enthusiasts and personal growth seekers. Small steps. Big changes.</p>
+      <div class="ft-shipping">🚚 Free Shipping on Orders Over $50</div>
+    </div>
+    <div>
+      <div class="ft-hd">Shop</div>
+      <ul class="ft-links">
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Book Lover Mugs</a></li>
+        <li><a href="#">Funny Mugs</a></li>
+        <li><a href="#">Inspirational Mugs</a></li>
+        <li><a href="#">Tote Bags</a></li>
+        <li><a href="#">Ebooks</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-hd">Info</div>
+      <ul class="ft-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-hd">More</div>
+      <ul class="ft-links">
+        <li><a href="#">Best Sellers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2026 Zentovia. All rights reserved. Powered by Shopify.</div>
+    <div class="ft-copy">☕ For the readers, the dreamers & the coffee souls.</div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+// wishlist
+document.querySelectorAll('.pc-wish').forEach(b=>{
+  b.addEventListener('click',e=>{e.stopPropagation();
+    b.textContent=b.textContent==='♡'?'♥':'♡';
+    b.style.color=b.textContent==='♥'?'#c87820':'';});
+});
+// atc feedback
+document.querySelectorAll('.pc-atc').forEach(b=>{
+  b.addEventListener('click',()=>{const o=b.textContent;
+    b.textContent='✓ Added!';b.style.background='var(--sage)';b.style.color='white';
+    setTimeout(()=>{b.textContent=o;b.style.background='';b.style.color='';},1800);});
+});
+// FAQ
+function toggleFaq(el){
+  const item=el.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+// category pills
+document.querySelectorAll('.hero-cat').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.hero-cat').forEach(x=>x.style.cssText='');
+    c.style.background='var(--espresso)';c.style.color='var(--cream)';c.style.borderColor='var(--espresso)';
+  });
+});
+function openMenu(){document.getElementById('mm').classList.add('open');document.body.style.overflow='hidden';}
+function closeMenu(){document.getElementById('mm').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+</script>
+</body>
+</html>
